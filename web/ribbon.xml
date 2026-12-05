@@ -1,0 +1,19 @@
+<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui" onLoad="ToolboxOnLoad">
+  <ribbon startFromScratch="false"><tabs><tab id="wpsToolboxTab" label="Toolbox">
+    <group id="wpsToolboxGroup" label="兼容性验证">
+      <button id="wpsToolboxOpen" label="Toolbox" size="large" onAction="ToolboxOpenPane" getImage="ToolboxImage"/>
+    </group>
+    <group id="wpsToolboxFormulas" label="公式工具">
+      <button id="toolboxSUM" tag="SUM" label="SUM" screentip="求和" size="large" onAction="ToolboxFormulaButton"/>
+      <button id="toolboxAVERAGE" tag="AVERAGE" label="AVERAGE" screentip="平均值" size="large" onAction="ToolboxFormulaButton"/>
+      <button id="toolboxMAX" tag="MAX" label="MAX" screentip="最大值" size="large" onAction="ToolboxFormulaButton"/>
+      <button id="toolboxMIN" tag="MIN" label="MIN" screentip="最小值" size="large" onAction="ToolboxFormulaButton"/>
+      <button id="toolboxCOUNT" tag="COUNT" label="COUNT" screentip="数字计数" size="large" onAction="ToolboxFormulaButton"/>
+      <button id="toolboxCOUNTA" tag="COUNTA" label="COUNTA" screentip="非空计数" size="large" onAction="ToolboxFormulaButton"/>
+      <button id="toolboxMEDIAN" tag="MEDIAN" label="MEDIAN" screentip="中位数" size="large" onAction="ToolboxFormulaButton"/>
+      <button id="toolboxPRODUCT" tag="PRODUCT" label="PRODUCT" screentip="乘积" size="large" onAction="ToolboxFormulaButton"/>
+      <button id="toolboxROUND" tag="ROUND" label="ROUND" screentip="四舍五入至两位小数" size="large" onAction="ToolboxFormulaButton"/>
+      <button id="toolboxFreeze" label="公式转数值" size="large" onAction="ToolboxFreezeFormulas"/>
+    </group>
+  </tab></tabs></ribbon>
+</customUI>

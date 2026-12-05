@@ -1,0 +1,8 @@
+node_modules/
+wps-addon-build/
+wps-addon-publish/
+.debugTemp/
+evidence/
+*.xlsx
+*.log
+.env*

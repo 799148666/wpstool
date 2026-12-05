@@ -1,0 +1,28 @@
+{
+	"name": "wps-toolbox",
+	"version": "0.6.3",
+	"description": "WPS Toolbox 智能办公工具箱（公式/定位 + DeepSeek AI 助手 + AI 安全机制 + 现代分区界面 + 多范围数据选取）",
+	"scripts": {
+		"dev": "vite --port 3889",
+		"debug": "wpsjs debug",
+		"build": "node scripts/build.cjs",
+		"test": "node --test tests/*.test.cjs",
+		"typecheck": "tsc -p tsconfig.json",
+		"publish": "node scripts/publish.cjs"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"type": "commonjs",
+	"devDependencies": {
+		"typescript": "5.9.3",
+		"vite": "8.4.1",
+		"wps-jsapi": "1.0.5",
+		"wpsjs": "2.2.3"
+	},
+	"private": true,
+	"addonType": "et",
+	"overrides": {
+		"tmp": "0.2.7"
+	}
+}

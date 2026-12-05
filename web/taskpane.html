@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WPS Toolbox · 智能办公工具箱</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="head-row">
+        <h1>WPS Toolbox</h1>
+        <button id="nav-home" type="button" class="ghost" hidden>← 首页</button>
+      </div>
+    </header>
+    <p id="status" role="status" aria-live="polite">正在检查 WPS 连接…</p>
+
+    <!-- 首页 -->
+    <section id="page-home">
+      <details id="context-card" class="context-card">
+        <summary>当前表格 <span id="context-scope">当前 Sheet</span></summary>
+        <dl class="compact">
+          <dt>工作簿</dt><dd id="book">等待连接</dd>
+          <dt>工作表</dt><dd id="sheet">—</dd>
+          <dt>读取区域</dt><dd id="range">尚未读取</dd>
+        </dl>
+        <div class="row" role="group" aria-label="读取范围">
+          <button id="read-sheet" type="button" aria-pressed="true" disabled>当前 Sheet</button>
+          <button id="read-workbook" type="button" class="secondary" aria-pressed="false" disabled>当前工作簿</button>
+          <button id="read" type="button" class="secondary" aria-pressed="false" disabled>当前选区</button>
+        </div>
+        <div id="context-sheet-picker" hidden>
+          <label for="context-worksheet">预览工作表</label>
+          <select id="context-worksheet"></select>
+        </div>
+        <button id="refresh" class="secondary" disabled>刷新</button>
+        <p id="context-page" class="hint" aria-live="polite"></p>
+        <pre id="selection" aria-label="本地数据预览"></pre>
+        <div id="context-pagination" class="row" hidden>
+          <button id="context-prev" class="secondary" disabled>上一页</button>
+          <button id="context-next" class="secondary" disabled>下一页</button>
+        </div>
+      </details>
+      <p id="home-ai" class="hint">AI 助手状态检查中…</p>
+      <h2>工具箱</h2>
+      <div class="grid">
+        <button class="card" data-nav="formulas" type="button"><span class="card-title">公式工具</span><span class="card-desc">顶部功能区的公式按钮</span></button>
+        <button class="card" data-nav="navigation" type="button"><span class="card-title">定位工具</span><span class="card-desc">跳转首尾与指定区域</span></button>
+        <button class="card" data-nav="data" type="button"><span class="card-title">数据处理</span><span class="card-desc soon">待实现</span></button>
+        <button class="card" data-nav="compare" type="button"><span class="card-title">数据对比</span><span class="card-desc soon">待实现</span></button>
+        <button class="card" data-nav="format" type="button"><span class="card-title">格式工具</span><span class="card-desc soon">待实现</span></button>
+        <button class="card accent" data-nav="assistant" type="button"><span class="card-title">AI 助手</span><span class="card-desc">DeepSeek 分析</span></button>
+        <button class="card" data-nav="log" type="button"><span class="card-title">操作记录</span><span class="card-desc">写入日志与恢复</span></button>
+        <button class="card" data-nav="settings" type="button"><span class="card-title">设置</span><span class="card-desc">API Key 与本机验证</span></button>
+      </div>
+      <p class="hint">这是兼容性验证项目，未实现功能会明确标注，不用于同事生产分发。</p>
+    </section>
+
+    <!-- 公式工具 -->
+    <section id="page-formulas" hidden>
+      <h2>公式工具</h2>
+      <p>在顶部 Toolbox 功能区点击公式按钮，然后输入参数。</p>
+      <p>选中单元格区域后，点击“公式转数值”并输入保留的小数位数。</p>
+    </section>
+
+    <!-- 定位工具 -->
+    <section id="page-navigation" hidden>
+      <h2>定位工具</h2>
+      <label for="goto-address">当前工作表区域</label>
+      <input id="goto-address" type="text" maxlength="28" placeholder="例如 A1 或 B2:D15" disabled>
+      <button id="goto-range" disabled>跳转到指定区域</button>
+      <button id="goto-first" class="secondary" disabled>数据第一行</button>
+      <button id="goto-last-row" class="secondary" disabled>数据最后一行</button>
+      <button id="goto-last-cell" class="secondary" disabled>最后一个有效单元格</button>
+    </section>
+
+    <!-- 数据处理（占位） -->
+    <section id="page-data" hidden>
+      <h2>数据处理</h2>
+      <p class="soon-note">本版本尚未实现，属于第三阶段剩余工作。</p>
+      <ul class="feature-list">
+        <li>删除重复项（先预览）</li>
+        <li>清除空白行 / 空白列</li>
+        <li>指定区域数据拆分</li>
+        <li>多工作表合并与汇总</li>
+      </ul>
+      <p class="hint">所有删除与覆盖操作都必须先预览并确认，再在专用工作簿验收。</p>
+    </section>
+
+    <!-- 数据对比（占位） -->
+    <section id="page-compare" hidden>
+      <h2>数据对比</h2>
+      <p class="soon-note">本版本尚未实现，属于第三阶段剩余工作。</p>
+      <ul class="feature-list">
+        <li>两个区域逐格对比</li>
+        <li>两个工作表对比</li>
+        <li>标记不同单元格并统计差异数量</li>
+        <li>生成独立差异报告</li>
+      </ul>
+      <p class="hint">不得擅自修改原始数据。</p>
+    </section>
+
+    <!-- 格式工具（占位） -->
+    <section id="page-format" hidden>
+      <h2>格式工具</h2>
+      <p class="soon-note">本版本尚未实现，属于第三阶段剩余工作。</p>
+      <ul class="feature-list">
+        <li>批量设置字体、字号、边框</li>
+        <li>批量设置数字格式</li>
+        <li>统一行高和列宽</li>
+        <li>常用格式快速应用</li>
+      </ul>
+    </section>
+
+    <!-- AI 助手 -->
+    <section id="page-assistant" hidden>
+      <h2>AI 助手 <span class="badge">只读 + 受控写入</span></h2>
+      <dl class="compact">
+        <dt>模型</dt><dd id="ai-model">未配置</dd>
+        <dt>数据范围</dt><dd id="ai-scope">当前 Sheet</dd>
+        <dt>范围详情</dt><dd id="ai-range">尚未读取</dd>
+        <dt>权限</dt><dd id="ai-permission">L1 · 只读分析</dd>
+      </dl>
+      <details id="ai-scope-box">
+        <summary>数据范围（默认当前 Sheet，点击展开选择）</summary>
+        <div class="row">
+          <button id="ai-scope-selection" type="button" class="secondary" disabled>当前选区</button>
+          <button id="ai-scope-sheet" type="button" disabled>当前 Sheet</button>
+          <button id="ai-scope-workbook" type="button" class="secondary" disabled>本工作簿</button>
+        </div>
+        <label class="inline"><input type="checkbox" id="ai-redact" checked> 发送前脱敏敏感字段</label>
+        <p class="hint">“本工作簿”会把全部工作表发送给 AI，请确认数据不涉密。</p>
+      </details>
+      <div id="chat-log" aria-label="对话记录" aria-live="polite"></div>
+      <div id="ai-plan-box" hidden>
+        <h3>AI 操作计划（需确认后执行）</h3>
+        <pre id="ai-plan">尚未生成计划</pre>
+        <label class="inline"><input type="checkbox" id="ai-plan-confirm"> 我确认执行上述操作</label>
+        <div class="row">
+          <button id="ai-plan-execute" disabled>执行并核验</button>
+          <button id="ai-plan-dismiss" class="secondary">忽略操作</button>
+        </div>
+      </div>
+      <textarea id="ai-input" rows="3" placeholder="例如：解释 A2 的公式 / 检查这组数据有没有异常 / 汇总这个区域 / 对比两行报价" disabled></textarea>
+      <div class="row">
+        <button id="ai-send" disabled>发送</button>
+        <button id="ai-cancel" class="secondary" disabled>取消</button>
+        <button id="ai-clear" class="secondary" disabled>清空对话</button>
+      </div>
+      <p id="ai-status" role="status" aria-live="polite"></p>
+      <p class="hint">API Key 与模型在“设置”中配置。AI 不会未经确认修改数据。</p>
+    </section>
+
+    <!-- 操作记录 -->
+    <section id="page-log" hidden>
+      <h2>操作记录</h2>
+      <p id="pending-log" role="status"></p>
+      <button id="copy-log" class="secondary">复制操作日志 JSON</button>
+      <textarea id="log" aria-label="操作日志 JSON" readonly rows="14">[]</textarea>
+      <p class="hint">日志保存在加载项网页 localStorage；清除网页缓存可能丢失。</p>
+    </section>
+
+    <!-- 设置 -->
+    <section id="page-settings" hidden>
+      <h2>设置</h2>
+      <details open>
+        <summary>DeepSeek 设置（密钥只保存在本机）</summary>
+        <p id="ai-config-state"></p>
+        <label for="ai-key">API Key（保存后不再显示）</label>
+        <input id="ai-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…" disabled>
+        <label for="ai-model-input">模型</label>
+        <input id="ai-model-input" type="text" placeholder="deepseek-flash 或 deepseek-v4-pro" disabled>
+        <label for="ai-timeout">超时（毫秒）</label>
+        <input id="ai-timeout" type="number" min="5000" max="300000" step="1000" disabled>
+        <label for="ai-max-tokens">单次最大输出 tokens</label>
+        <input id="ai-max-tokens" type="number" min="1" max="8000" disabled>
+        <button id="ai-save-config" class="secondary" disabled>保存设置</button>
+      </details>
+      <details>
+        <summary>本机验证（诊断）</summary>
+        <p>只在由本面板新建的未保存测试工作簿中，将固定文本写入空白 A1。</p>
+        <button id="create" class="secondary" disabled>新建专用测试工作簿</button>
+        <button id="preview" class="secondary" disabled>预览 A1 写入计划</button>
+        <pre id="plan">尚未生成计划</pre>
+        <label><input type="checkbox" id="consent">我确认将上述内容写入这个测试工作簿的 A1</label>
+        <button id="execute" disabled>确认执行并读回验证</button>
+      </details>
+      <p class="hint">API Key 保存在本机 %APPDATA%\wps-toolbox\config.json，页面不持有密钥。</p>
+    </section>
+  </main>
+  <script src="./js/adapter.js"></script>
+  <script type="module" src="./panel.mjs"></script>
+</body>
+</html>
